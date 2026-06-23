@@ -1,71 +1,69 @@
 export default function Location() {
-  // Substitua a URL do src do iframe abaixo pelo link incorporado real do Google Maps da sua pizzaria
-  const googleMapsIframeSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.1357144011613!2d-46.678466199999995!3d-23.5276207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce57fd1d715d45%3A0x864e5421d6195cb1!2sAllianz%20Parque!5e0!3m2!1spt-BR!2sar!4v1781107416120!5m2!1spt-BR!2sar";
-
-  
-
   return (
-    <div className="w-full">
-      <div className="grid grid-cols-1 lg:grid-cols-2 bg-[#2C4233]/5 rounded-3xl overflow-hidden border border-[#2C4233]/10">
-        {/* Textos de Funcionamento e Endereço */}
-        <div className="p-8 lg:p-12 flex flex-col justify-center">
-          <span className="text-xs font-bold tracking-wider text-[#D64527] uppercase">
-            Onde Estamos
-          </span>
-          <h3 className="mt-2 text-2xl font-extrabold text-[#2C4233]">
-            Venha nos visitar ou retire seu pedido
-          </h3>
+    <section
+      id="localizacao"
+      className="bg-[#FFFFFF] py-14 sm:py-16 md:py-20 lg:py-24"
+    >
+      <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 md:gap-12 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        {/* Conteúdo */}
+        <div>
+          <div className="max-w-2xl text-center lg:text-left">
+            <h2 className="text-3xl font-bold tracking-tight text-[#1F2937] sm:text-4xl">
+              Onde nos encontrar
+            </h2>
 
-          <div className="mt-6 space-y-4 text-sm text-[#2C4233]/80">
-            <p className="flex items-start gap-3">
-              <span className="text-[#D64527] font-bold text-base">📍</span>
-              <span>
-                Rua das Pizzas Artesanais, 123 — Bairro Jardins
-                <br />
-                São Paulo - SP, 01234-567
-              </span>
-            </p>
-            <p className="flex items-start gap-3">
-              <span className="text-[#D64527] font-bold text-base">⏰</span>
-              <span>
-                <strong>Terça a Quinta:</strong> 18h às 23h
-                <br />
-                <strong>Sexta a Domingo:</strong> 18h às 23h30
-              </span>
-            </p>
-            <p className="flex items-start gap-3">
-              <span className="text-[#D64527] font-bold text-base">📞</span>
-              <span>(11) 99999-9999 (WhatsApp)</span>
+            <p className="mt-5 text-base leading-7 text-[#1F2937]/80 sm:text-lg sm:leading-8">
+              Ofereço estrutura completa para atendimentos presenciais em uma
+              localização discreta, acessível e confortável.
             </p>
           </div>
 
-          <div className="mt-8">
-            <a
-              href="https://maps.app.goo.gl/sErxix61SfFffXAaA" // Substitua pelo link direto de rotas do Google Maps
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block rounded-full border border-[#2C4233] px-6 py-2.5 text-xs font-bold text-[#2C4233] transition-all duration-300 hover:bg-[#2C4233] hover:text-[#F5F0E6]"
-            >
-              Abrir no Google Maps ➔
-            </a>
+          <div className="mt-8 space-y-4">
+            <div className="rounded-2xl border border-[#7C3AED]/10 bg-[#F4F4F5] p-5 sm:p-6">
+              <p className="text-sm font-semibold text-[#1F2937] sm:text-base">
+                📍 Endereço
+              </p>
+              <p className="mt-2 text-sm leading-6 text-[#1F2937]/70 sm:text-[15px]">
+                Av. Paulista, 1000 - Conjunto 42 - Bela Vista, São Paulo - SP
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#7C3AED]/10 bg-[#F4F4F5] p-5 sm:p-6">
+              <p className="text-sm font-semibold text-[#1F2937] sm:text-base">
+                🕒 Horários
+              </p>
+              <p className="mt-2 text-sm leading-6 text-[#1F2937]/70 sm:text-[15px]">
+                Seg a Sex, das 08h às 21h
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#7C3AED]/10 bg-[#F4F4F5] p-5 sm:p-6">
+              <p className="text-sm font-semibold text-[#1F2937] sm:text-base">
+                📞 Telefone
+              </p>
+              <p className="mt-2 text-sm leading-6 text-[#1F2937]/70 sm:text-[15px]">
+                (11) 99999-9999
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* IFRAME MAPA DO GOOGLE */}
-        <div className="relative h-75 w-full lg:h-full min-h-75">
-          <iframe
-            src={googleMapsIframeSrc}
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen={true}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Localização da Pizzaria no Google Maps"
-            className="w-full h-full grayscale-20 contrast-110"
-          />
+        {/* Mapa */}
+        <div className="overflow-hidden rounded-2xl border border-[#7C3AED]/10 bg-[#F4F4F5] shadow-md">
+          <div className="h-80 w-full sm:h-95 lg:h-115">
+            {/* Troque o src abaixo pelo link EMBED real do Google Maps */}
+            <iframe
+              src="https://www.google.com/maps/embed?pb=SEU_LINK_AQUI"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Mapa com localização do consultório"
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,77 +1,34 @@
-import Link from "next/link";
-import Image from "next/image"
-import Location from "../sections/Location";
-
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#2C4233] pt-16 pb-8 text-[#F5F0E6]">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
-
-        {/* Localização */}
-        <div className="mb-16 overflow-hidden rounded-3xl bg-white text-slate-900">
-          <Location />
+    <footer className="border-t border-[#7C3AED]/10 bg-[#F4F4F5] py-8 text-sm text-[#1F2937]/65 sm:py-10 md:py-12">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center sm:px-6 md:flex-row md:items-start md:text-left lg:px-8">
+        <div>
+          <p className="text-base font-semibold text-[#1F2937] sm:text-lg">
+            Dr. Alex Silva — Psicólogo Clínico
+          </p>
+          <p className="mt-2 text-sm leading-6 text-[#1F2937]/65">
+            CRP: 00/00000 | Todos os direitos reservados ©{' '}
+            {new Date().getFullYear()} | Desenvolvido por <a
+            href="https://nextcommerce.com.br/"
+            className="transition-colors hover:text-[#7C3AED] hover:underline"
+          > Next Commerce </a>
+          </p>
         </div>
 
-        {/* Footer Bottom */}
-        <div className="flex flex-col items-center justify-between gap-6 border-t border-[#F5F0E6]/10 pt-8 md:flex-row">
-          
-          {/* Branding */}
-          <div className="text-center md:text-left">
-            <Link href="/" className="flex items-center">
-            <Image
-              src="/logo.svg"
-              alt="Logo da pizzaria"
-              width={280}
-              height={120}
-              priority
-              className="h-14 w-auto object-contain md:h-16"
-            />
-          </Link>
-
-            <p className="mt-1 text-xs text-[#F5F0E6]/50">
-              © {new Date().getFullYear()} Todos os direitos reservados.
-            </p>
-          </div>
-
-          {/* Navegação */}
-          <nav className="flex flex-wrap justify-center gap-6 text-sm text-[#F5F0EE]/70">
-            <Link
-              href="#cardapio"
-              className="transition-colors hover:text-[#DFB15B]"
-            >
-              Cardápio
-            </Link>
-
-            <Link
-              href="#sobre"
-              className="transition-colors hover:text-[#DFB15B]"
-            >
-              Sobre Nós
-            </Link>
-
-            <Link
-              href="https://google.com"
-              target="_blank"
-              className="transition-colors hover:text-[#DFB15B]"
-            >
-              Avaliar no Google
-            </Link>
-          </nav>
-
-          {/* Crédito */}
-          <div className="text-center md:text-right">
-            <p className="text-[11px] tracking-wider text-[#F5F0E6]/40">
-              Desenvolvido por{" "}
-              <Link
-                href="https://google.com"
-                target="_blank"
-                className="transition-colors hover:text-[#DFB15B]"
-              >
-                Next Commerce
-              </Link>
-            </p>
-          </div>
-        </div>
+        <nav className="flex flex-col items-center gap-3 text-sm sm:flex-row sm:gap-6 md:items-end">
+          <a
+            href="#"
+            className="transition-colors hover:text-[#7C3AED] hover:underline"
+          >
+            Políticas de Privacidade
+          </a>
+          <a
+            href="#"
+            className="transition-colors hover:text-[#7C3AED] hover:underline"
+          >
+            Termos de Uso
+          </a>
+        </nav>
       </div>
     </footer>
   );

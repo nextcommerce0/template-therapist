@@ -1,79 +1,63 @@
-import Gallery from "./Gallery"; // Certifique-se de ajustar o caminho da importação de acordo com sua pasta
-
-interface TopicItem {
-  id: number;
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-}
+import Image from "next/image";
 
 export default function About() {
-  const topics: TopicItem[] = [
-    {
-      id: 1,
-      title: "Feita com Amor",
-      description: "Cada disco de massa é aberto à mão com carinho, mantendo a tradição viva e garantindo um formato artesanal único.",
-      icon: (
-        <svg className="h-6 w-6 text-[#D64527]" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
-      ),
-    },
-    {
-      id: 2,
-      title: "Processo Lento e Natural",
-      description: "Nossa massa descansa por até 48 horas. O resultado é uma digestão incrivelmente leve, com bordas aeradas e crocantes.",
-      icon: (
-        <svg className="h-6 w-6 text-[#D64527]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-    },
-  ];
-
   return (
-    <section id="sobre" className="w-full bg-[#F5F0E6] py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <div className="flex flex-col gap-12 lg:flex-row lg:items-center">
-          
-          {/* IMPORTAÇÃO DO COMPONENTE FILHO DA GALERIA */}
-          <Gallery />
+    <section
+      id="sobre"
+      className="bg-[#FFFFFF] py-14 sm:py-16 md:py-20 lg:py-24"
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 md:gap-12 lg:grid-cols-12 lg:gap-16 lg:px-8">
+        {/* Imagem */}
+        <div className="mx-auto w-full max-w-[320px] sm:max-w-95 md:max-w-105 lg:col-span-5 lg:max-w-none">
+          <div className="relative aspect-3/4 w-full overflow-hidden rounded-2xl shadow-lg sm:rounded-[1.75rem]">
+            <Image
+              src="/about.jpg"
+              alt="Psicólogo no consultório"
+              fill
+              sizes="(max-width: 640px) 320px, (max-width: 1024px) 420px, 40vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
 
-          {/* CONTEÚDO INSTITUCIONAL */}
-          <div className="w-full lg:w-1/2">
-            <span className="text-sm font-bold tracking-wider text-[#D64527] uppercase">
-              Nossa Cozinha & Espaço
-            </span>
-            
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#2C4233] sm:text-4xl">
-              Conheça a nossa <br />
-              <span className="text-[#2C4233]/70 font-medium">casa e nossa paixão.</span>
+        {/* Conteúdo */}
+        <div className="lg:col-span-7">
+          <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
+            <h2 className="text-3xl font-bold tracking-tight text-[#1F2937] sm:text-4xl">
+              Sobre o Profissional
             </h2>
-            
-            <p className="mt-4 text-base leading-relaxed text-[#2C4233]/80">
-              Acreditamos que comer pizza é uma experiência visual e afetiva. Navegue pela nossa galeria ao lado para conhecer nosso forno, o cuidado no preparo e o ambiente acolhedor que preparamos para receber você e sua família.
-            </p>
 
-            {/* LISTA DE TÓPICOS */}
-            <div className="mt-8 flex flex-col gap-4">
-              {topics.map((topic) => (
-                <div key={topic.id} className="flex gap-4 items-start rounded-2xl bg-white/40 p-4 backdrop-blur-sm border border-[#2C4233]/5 transition-all duration-300 hover:bg-white/80 hover:shadow-sm">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D64527]/10">
-                    {topic.icon}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#2C4233] text-sm">
-                      {topic.title}
-                    </h3>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#2C4233]/70">
-                      {topic.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p className="mt-5 text-base leading-7 text-[#1F2937]/80 sm:text-lg sm:leading-8">
+              Olá, sou o <strong>Dr. Alex Silva (CRP 00/00000)</strong>.
+              Acredito que a terapia é um caminho de transformação e liberdade
+              individual. Utilizo a abordagem psicanalítica contemporânea
+              combinada com técnicas modernas para ajudar meus pacientes a
+              compreenderem seus padrões de comportamento e superarem travas
+              emocionais.
+            </p>
           </div>
 
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5">
+            <div className="rounded-2xl border border-[#7C3AED]/10 bg-[#F4F4F5] p-5 sm:p-6">
+              <div className="mb-3 h-10 w-1 rounded-full bg-[#7C3AED]" />
+              <h3 className="text-base font-bold text-[#1F2937] sm:text-lg">
+                Formação Sólida
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[#1F2937]/70 sm:text-[15px]">
+                Graduado e Especialista em Saúde Mental pela USP.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#7C3AED]/10 bg-[#F4F4F5] p-5 sm:p-6">
+              <div className="mb-3 h-10 w-1 rounded-full bg-[#7C3AED]" />
+              <h3 className="text-base font-bold text-[#1F2937] sm:text-lg">
+                Experiência Clínica
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[#1F2937]/70 sm:text-[15px]">
+                +8 anos de prática clínica e centenas de vidas transformadas.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

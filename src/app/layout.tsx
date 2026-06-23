@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "brasa - A verdadeira pizza artesanal moderna",
+  title: "Dr. Alex Silva",
   description:
-    "Descubra o sabor da tradição italiana com um toque contemporâneo. Massa leve, bordas aeradas e ingredientes rigorosamente selecionados.",
+    "Especialista em Saúde Mental",
 };
 
 export default function RootLayout({
